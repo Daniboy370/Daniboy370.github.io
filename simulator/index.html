@@ -51,7 +51,7 @@ main{padding-top:25px;padding-bottom:24px}
 <main>
 <header class="header">
 <div><div class="eyebrow">Interactive GNC experiment</div><h1>Estimation-Aware Race</h1><p>Adjust estimation awareness to blend nominal INDI with full EA feedback (at zero, both vehicles use the same controller). Increase disturbance intensity to observe drift and recovery, or reference velocity to challenge tracking through faster maneuvers and aerodynamic effects.</p></div>
-<a class="project" href="https://github.com/ANSFL/Estimation-Aware-Control" target="_blank" rel="noopener">Research repository ↗</a>
+<a class="project" href="https://daniboy370.github.io/" target="_blank" rel="noopener">Back to Profile ↗</a>
 </header>
 <section class="experiment panel" aria-label="Experiment controls">
 <div class="control-heading"><h2>Experiment controls</h2><p class="intro">Adjust during flight without resetting either vehicle. Velocity labels use a rescaled display convention.</p></div>
@@ -284,7 +284,7 @@ function render(){
  }
  // Slightly larger on-path look-ahead marker, with a thin light outline.
  ctx.beginPath();ctx.arc(marker[0],marker[1],6.4,0,Math.PI*2);
- ctx.fillStyle="#4a6572";ctx.fill();ctx.strokeStyle="#ffffff";ctx.lineWidth=1.5;ctx.stroke();
+ ctx.fillStyle="#ff0000";ctx.fill();ctx.strokeStyle="#ffffff";ctx.lineWidth=1.5;ctx.stroke();
  function drawDrone(v,color,label){
   const p=project(v.p),s=clamp(scale*SCALE/44,.66,1.5),yaw=v.yaw;
   const forward=[Math.cos(yaw),Math.sin(yaw),0],right=[-Math.sin(yaw),Math.cos(yaw),0];
