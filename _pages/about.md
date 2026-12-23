@@ -68,16 +68,22 @@ In my *belief space*, everything in GNC flows from the state estimator: if your 
 
 
 ---
+
 <div style="text-align: center; margin: 20px 0;">
-  <video autoplay loop muted playsinline style="width: 80%; max-width: 900px; height: auto;">
-    <source src="{{ '/assets/video/Quad_Chase_2.mp4' | relative_url }}" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
+  <p style="margin-bottom: 8px;">
+    <strong>▶️ Click the animation to launch the simulator</strong>
+  </p>
+  <a href="https://ansfl.github.io/Estimation-Aware-Control/code/index.html" target="_blank" rel="noopener noreferrer" style="display: inline-block; width: 80%; max-width: 900px;">
+    <video autoplay loop muted playsinline style="width: 100%; height: auto; display: block;">
+      <source src="{{ '/assets/video/Quad_Chase_2.mp4' | relative_url }}" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </a>
   <p style="font-size: 0.85em; color: #666; margin-top: 6px;">
     <em>Two INDI-based controllers; nominal (brown, baseline) vs. Estimation-Aware (green, ours), competing on a tilted lemniscate trajectory.</em>
   </p>
 </div>
----
+
 
 **Open Questions I'm Exploring**
 
