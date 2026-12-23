@@ -71,8 +71,8 @@ In my *belief space*, everything in GNC flows from the state estimator: if your 
 
 <div style="text-align: center; margin: 20px 0;">
   <p style="margin-bottom: 8px;">
-    <strong>▶️ Click the animation to launch the simulator</strong>
   </p>
+    <em>Two INDI-based controllers; nominal (brown, baseline) vs. Estimation-Aware (green, ours), competing on a tilted lemniscate trajectory.</em>
   <a href="https://daniboy370.github.io/simulator/index.html" target="_blank" rel="noopener noreferrer" style="display: inline-block; width: 80%; max-width: 900px;">
     <video autoplay loop muted playsinline style="width: 100%; height: auto; display: block;">
       <source src="{{ '/assets/video/Quad_Chase_2.mp4' | relative_url }}" type="video/mp4">
@@ -80,7 +80,7 @@ In my *belief space*, everything in GNC flows from the state estimator: if your 
     </video>
   </a>
   <p style="font-size: 0.85em; color: #666; margin-top: 6px;">
-    <em>Two INDI-based controllers; nominal (brown, baseline) vs. Estimation-Aware (green, ours), competing on a tilted lemniscate trajectory.</em>
+    <strong>▶️ Click to launch the simulator</strong>
   </p>
 </div>
 
