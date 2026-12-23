@@ -76,7 +76,7 @@ In my *belief space*, everything in GNC flows from the state estimator: if your 
       Your browser does not support the video tag.
     </video>
   </a>
-  <p style="font-size: 0.85em; color: #666; margin-top: 8px;">
+  <p style="font-size: 1.05em; color: #666; margin-top: 8px;">
     Nominal INDI (brown) vs. Estimation-Aware (green) on a tilted lemniscate — <strong>Click to ▶️</strong>
   </p>
 </div>
