@@ -40,6 +40,11 @@ main{padding-top:25px;padding-bottom:24px}
 .green-key{box-shadow:0 0 0 .65px #147a35}
 .graph-panel canvas{display:block;width:100%;height:160px}
 @media(max-width:700px){.graph-panel{padding:15px 13px 10px}.graph-header{display:block}.graph-legend{margin-top:8px;gap:15px}.graph-panel canvas{height:150px}.graph-panel .intro{font-size:12px}}
+/* Slightly larger supporting text, preserving the existing layout and colors. */
+.header p{font-size:16px}
+.ends,.scene-sub,.time,.legend,.source,.micro{font-size:14px}
+.panel .intro,.note p,.graph-panel .intro{font-size:15px}
+@media(max-width:520px){.header p{font-size:15px}.scene-sub,.time,.legend{font-size:13px}.panel .intro,.graph-panel .intro,.note p{font-size:14px}}
 </style>
 </head>
 <body>
@@ -58,7 +63,7 @@ main{padding-top:25px;padding-bottom:24px}
 </section>
 <section class="layout" aria-label="Continuous quadrotor simulation">
 <div class="scene">
-<canvas id="scene" class="viewport" role="img" aria-label="Continuously animated three-dimensional trajectory tracking, with a brown nominal quadrotor and a bright green estimation-aware quadrotor, with short trails."></canvas>
+<canvas id="scene" class="viewport" role="img" aria-label="Continuously animated three-dimensional trajectory tracking, with a brown nominal quadrotor and a bright green estimation-aware quadrotor, with short trails and a slightly forward reference preview marker."></canvas>
 <div class="scene-top"><div><div class="scene-title">3D trajectory tracking</div><div class="scene-sub">Periodic tilted lemniscate · <span id="actual-speed">3.25 m/s</span> displayed reference speed</div></div><div class="live" id="live"><i></i><span>Running</span></div></div>
 <div class="scene-bottom"><div class="legend"><span class="key"><i class="dash"></i>Reference</span><span class="key"><i style="--c:#cc661a"></i>Nominal INDI</span><span class="key"><i class="green-key" style="--c:#00ff1a"></i>Estimation-aware</span></div><span class="time" id="time">Lap 1 · 00:00</span></div>
 </div>
@@ -73,7 +78,7 @@ main{padding-top:25px;padding-bottom:24px}
 </section>
 <section class="explain" aria-label="Model and interpretation">
 <div class="note"><h3>How estimation awareness enters feedback</h3><span class="equation">Δ(η) = (I − P̄) x̂̇, &nbsp; P̄ = D<sup>−1/2</sup>PD<sup>−1/2</sup><br>χ̂̇ = ν − P̄ x̂̇</span><p>In the original MATLAB formulation, the posterior estimation error covariance P is normalized using D = diag(P). The resulting correlation matrix P̄ automatically reshapes estimated state-rate feedback through its evolving cross-correlations; when P̄ ≈ I, the augmentation vanishes and nominal INDI is recovered. No additional tuning gain is required. The demo's awareness slider α is an ablation control only: C<sub>α</sub> = I + α(P̄ − I) interpolates between nominal INDI (α = 0) and the full EA operator (α = 1). In the original algorithm, the full operator is applied automatically.</p></div>
-<div class="note"><h3>Algorithmic backend</h3><p>This browser simulator implements the covariance-to-feedback mechanism of the original MATLAB EA–INDI formulation in a reduced-order 3D flight model. Both controllers are numerically propagated with bounded actuation, actuator lag, aerodynamic drag and a full-covariance Kalman acceleration estimator under a common reference, gust and measurement-noise realization. The posterior correlation operator is updated online, including maneuver-dependent uncertainty at higher speeds. The graphs report actual simulated position RMSE and RMS commanded acceleration (a control-use proxy, not energy). This is an illustrative reimplementation of the mechanism, not a direct port or numerical reproduction of the MATLAB experiments.</p></div>
+<div class="note"><h3>Algorithmic backend</h3><p>This browser simulator implements the covariance-to-feedback mechanism of the original MATLAB EA–INDI formulation in a reduced-order 3D flight model. Both controllers are numerically propagated with bounded actuation, actuator lag, aerodynamic drag and a full-covariance Kalman acceleration estimator under a common reference, gust and measurement-noise realization. The posterior correlation operator is updated online, including maneuver-dependent uncertainty at higher speeds. The shared estimator is calibrated for this illustrative scenario; EA performance may vary with operating conditions. The graphs report actual simulated position RMSE and RMS commanded acceleration (a control-use proxy, not energy). The enlarged reference marker previews the trajectory just ahead of the actual tracking target. This is an illustrative reimplementation of the mechanism, not a direct port or numerical reproduction of the MATLAB experiments.</p></div>
 </section>
 <p class="source">Browser-only · No external dependencies · <a href="https://github.com/ANSFL/Estimation-Aware-Control" target="_blank" rel="noopener">Estimation-Aware Control project</a></p>
 </main>
@@ -84,7 +89,7 @@ main{padding-top:25px;padding-bottom:24px}
    All distances are metres; accelerations are m/s². Discrete controller updates at 50 Hz.
    Identical reference, gust and measurement noise are passed to both independent vehicles.
    C is the normalized posterior covariance of the illustrative acceleration estimator. */
-const DT=.02, SCALE=13/6.8, DEFAULT_SPEED=4, SPEED_MIN=1, SPEED_MAX=13, MAX_DISTURBANCE=.5, RMSE_N=250, TRAIL_N=83, DRAG=.045/SCALE, QACC=.012*SCALE*SCALE, GRAPH_SECONDS=20;
+const DT=.02, SCALE=13/6.8, DEFAULT_SPEED=4, SPEED_MIN=1, SPEED_MAX=13, MAX_DISTURBANCE=.5, RMSE_N=250, TRAIL_N=83, DRAG=.045/SCALE, QACC=.002*SCALE*SCALE, GRAPH_SECONDS=20;
 const add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]), mul=(a,k)=>a.map(v=>v*k);
 const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), norm=a=>Math.hypot(...a), clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const matvec=(M,v)=>M.map(row=>dot(row,v));
@@ -149,10 +154,13 @@ function createSimulation(start=-PERIOD){
   const agility=clamp((speed/SCALE-2)/(6.8-2),0,1);
   const maneuverDir=unit(add(unit(r.a),unit(r.v))),gustDir=unit([1,1,1]);
   const base=SCALE*(.10+.13*b+.08*agility);
-  const gustSigma=SCALE*Math.sqrt(Math.max(0,(.10+.55*b)**2-(.10+.13*b)**2));
+  const gustSigma=.85*SCALE*Math.sqrt(Math.max(0,(.10+.55*b)**2-(.10+.13*b)**2));
   const maneuverSigma=SCALE*.30*agility;
   // R is positive definite, composed of independent isotropic and rank-one noise modes.
   const R=madd(madd(mscale(eye(),base*base),mscale(outer(gustDir,gustDir),gustSigma*gustSigma)),mscale(outer(maneuverDir,maneuverDir),maneuverSigma*maneuverSigma));
+  // Shared illustrative acceleration random-walk prior. The slower prior
+  // lets the posterior correlation structure remain informative during coupled disturbances.
+  // Both controllers use exactly the same Q, R and common noise.
   const pred=madd(pc,mscale(eye(),QACC));
   const gain=mmul(pred,invert3(madd(pred,R)));
   const IminusK=madd(eye(),mscale(gain,-1));
@@ -259,10 +267,12 @@ function render(){
  for(const [v,label,col] of [[[1.15,0,0],"x","#637c89"],[[0,1.15,0],"y","#637c89"],[[0,0,1.15],"z","#637c89"]]){
   const end=add(origin,grid(v)),p=project(end);worldLine([origin,end],col,1.5);ctx.fillStyle=col;ctx.font="11px system-ui";ctx.fillText(label,p[0]+4,p[1]+3);
  }
- // Reference path dashed and highlighted with a moving white marker.
+ // The tracking target remains at the true setpoint; the visible marker previews
+ // a short distance along the path for readability, without affecting feedback or RMSE.
  worldLine(route,"#697c86c9",1.8,[5,6]);
- const target=sim.ref.p,pr=project(target);
- ctx.beginPath();ctx.arc(pr[0],pr[1],3.2,0,Math.PI*2);ctx.fillStyle="#4a6572";ctx.fill();
+ const target=sim.ref.p;
+ const lead=clamp(sim.speed*.16,.85,1.65),previewPoint=reference(sim.distance+lead,sim.speed).p;
+ const marker=project(previewPoint);
  // Actual path history, older points dimmer. Draw segments in age bands.
  for(const [v,color] of [[sim.nominal,nomCol],[sim.ea,eaCol]]){
   const n=v.trail.length;
@@ -272,6 +282,9 @@ function render(){
   worldLine([target,v.p],color+"b0",1.65,[3,3]);
   const sh=project([v.p[0],v.p[1],.015]);ctx.beginPath();ctx.ellipse(sh[0],sh[1],scale*SCALE*.37,scale*SCALE*.13,0,0,Math.PI*2);ctx.fillStyle="#6a82962d";ctx.fill();
  }
+ // Slightly larger on-path look-ahead marker, with a thin light outline.
+ ctx.beginPath();ctx.arc(marker[0],marker[1],6.4,0,Math.PI*2);
+ ctx.fillStyle="#4a6572";ctx.fill();ctx.strokeStyle="#ffffff";ctx.lineWidth=1.5;ctx.stroke();
  function drawDrone(v,color,label){
   const p=project(v.p),s=clamp(scale*SCALE/44,.66,1.5),yaw=v.yaw;
   const forward=[Math.cos(yaw),Math.sin(yaw),0],right=[-Math.sin(yaw),Math.cos(yaw),0];
@@ -313,7 +326,7 @@ function drawHistory(canvas,c,key,minMax,units){
  const rawStep=peak/4,power=10**Math.floor(Math.log10(Math.max(1e-8,rawStep)));
  const div=[1,2,2.5,5,10].find(x=>x*power>=rawStep)||10,step=div*power,max=step*4;
  const l=48,r=w-14,top=9,bot=h-24;
- c.font="11px system-ui";c.fillStyle="#60717e";c.textAlign="right";
+ c.font="13px system-ui";c.fillStyle="#60717e";c.textAlign="right";
  const decimals=Math.max(0,Math.min(3,-Math.floor(Math.log10(step))+(Math.abs(step/10**Math.floor(Math.log10(step))-2.5)<1e-8?1:0)));
  for(let i=0;i<=4;i++){const y=bot-(bot-top)*i/4;stroke(c,[[l,y],[r,y]],"#e1e9ed",1);c.fillText((step*i).toFixed(decimals),l-8,y+4);}
  c.textAlign="center";
