@@ -284,7 +284,7 @@ function render(){
  }
  // Slightly larger on-path look-ahead marker, with a thin light outline.
  ctx.beginPath();ctx.arc(marker[0],marker[1],6.4,0,Math.PI*2);
- ctx.fillStyle="#4a6572";ctx.fill();ctx.strokeStyle="#ffffff";ctx.lineWidth=1.5;ctx.stroke();
+ ctx.fillStyle="#ff0000";ctx.fill();ctx.strokeStyle="#ffffff";ctx.lineWidth=1.5;ctx.stroke();
  function drawDrone(v,color,label){
   const p=project(v.p),s=clamp(scale*SCALE/44,.66,1.5),yaw=v.yaw;
   const forward=[Math.cos(yaw),Math.sin(yaw),0],right=[-Math.sin(yaw),Math.cos(yaw),0];
