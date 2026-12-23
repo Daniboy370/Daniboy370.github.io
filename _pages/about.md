@@ -73,7 +73,7 @@ In my *belief space*, everything in GNC flows from the state estimator: if your 
   <p style="margin-bottom: 8px;">
     <strong>▶️ Click the animation to launch the simulator</strong>
   </p>
-  <a href="https://ansfl.github.io/Estimation-Aware-Control/code/index.html" target="_blank" rel="noopener noreferrer" style="display: inline-block; width: 80%; max-width: 900px;">
+  <a href="https://daniboy370.github.io/simulator/index.html" target="_blank" rel="noopener noreferrer" style="display: inline-block; width: 80%; max-width: 900px;">
     <video autoplay loop muted playsinline style="width: 100%; height: auto; display: block;">
       <source src="{{ '/assets/video/Quad_Chase_2.mp4' | relative_url }}" type="video/mp4">
       Your browser does not support the video tag.
