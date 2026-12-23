@@ -57,7 +57,7 @@ main{padding-top:25px;padding-bottom:24px}
 <div class="control-heading"><h2>Experiment controls</h2><p class="intro">Adjust during flight without resetting either vehicle. Velocity labels use a rescaled display convention.</p></div>
 <div class="controls">
 <div class="control"><label for="aw">Estimation awareness <output id="aw-value" class="val" for="aw">1.00</output></label><input id="aw" aria-label="Estimation awareness" type="range" min="0" max="1" value="1" step="0.01"><div class="ends"><span>0 · Nominal</span><span>1 · Full EA</span></div></div>
-<div class="control"><label for="dist">Disturbance intensity <output id="dist-value" class="val" for="dist">25%</output></label><input id="dist" aria-label="Disturbance intensity" type="range" min="0" max="0.5" value="0.4" step="0.01"><div class="ends"><span>0%</span><span>25% cap</span></div></div>
+<div class="control"><label for="dist">Disturbance intensity <output id="dist-value" class="val" for="dist">25%</output></label><input id="dist" aria-label="Disturbance intensity" type="range" min="0" max="0.5" value="0.25" step="0.01"><div class="ends"><span>0%</span><span>25% cap</span></div></div>
 <div class="control"><label for="speed">Reference velocity <output id="speed-value" class="val" for="speed">7.00 m/s</output></label><input id="speed" aria-label="Reference velocity (rescaled display)" type="range" min="1" max="10" value="7.00" step="0.05"><div class="ends"><span>1 m/s</span><span>10 m/s</span></div></div>
 </div>
 </section>
@@ -137,7 +137,7 @@ function gaussian(seed=41352){
 function newVehicle(distance){const r=reference(distance);return {p:r.p.slice(),v:r.v.slice(),motor:[0,0,0],u:[0,0,0],est:[0,0,0],trail:[],trailDistance:[],yaw:Math.atan2(r.v[1],r.v[0]),yawRate:0,pitch:0,roll:0};}
 function createSimulation(start=-PERIOD){
  const rng=gaussian(), nominal=newVehicle(-LAP_LENGTH), ea=newVehicle(-LAP_LENGTH);
- let t=start, distance=-LAP_LENGTH,speed=DEFAULT_SPEED,pc=mscale(eye(),.1*SCALE*SCALE),aSmooth=1,bSmooth=.4,sample=0;
+ let t=start, distance=-LAP_LENGTH,speed=DEFAULT_SPEED,pc=mscale(eye(),.1*SCALE*SCALE),aSmooth=1,bSmooth=.25,sample=0;
  let currentRef=reference(distance,speed);
  const errHist=[], effortHist=[], traceHist=[];
  function step(alpha,beta,speedCommand=DEFAULT_SPEED){
